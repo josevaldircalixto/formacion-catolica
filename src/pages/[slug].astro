@@ -1,0 +1,445 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import Offer from '../components/Offer.astro';
+import ArchMotif from '../components/ArchMotif.astro';
+import { SITE } from '../config/site';
+import { courses, sharedFaqs, type Course } from '../data/courses';
+import { absolute, image } from '../lib/seo';
+
+export function getStaticPaths() {
+  return courses.map((course) => ({ params: { slug: course.slug }, props: { course } }));
+}
+
+interface Props {
+  course: Course;
+}
+const { course } = Astro.props;
+const path = `/${course.slug}/`;
+const img = image(course.image.key);
+const alt = img.source === 'api' ? course.image.altApi : course.image.altSvg;
+const faqs = [...course.faqs, ...sharedFaqs(course)];
+const others = courses.filter((c) => c.slug !== course.slug);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: course.title,
+    description: course.seo.description,
+    inLanguage: 'es',
+    url: absolute(path) ?? path,
+    ...(absolute(img.og) ? { image: absolute(img.og) } : {}),
+    teaches: course.objectives,
+    provider: { '@type': 'Person', name: SITE.author },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Todos los cursos', item: absolute('/') ?? '/' },
+      { '@type': 'ListItem', position: 2, name: course.shortName, item: absolute(path) ?? path },
+    ],
+  },
+];
+---
+<Base
+  title={course.seo.title}
+  description={course.seo.description}
+  path={path}
+  ogImage={img.og}
+  ogImageAlt={alt}
+  jsonLd={jsonLd}
+  course={course}
+>
+  <section class={`c-hero c-hero--${course.frame}`}>
+    <div class="wrap c-hero-grid">
+      <div class="c-hero-text">
+        <nav class="crumbs" aria-label="Ruta de navegación">
+          <ol>
+            <li><a href="/#cursos" data-internal="/#cursos"><span aria-hidden="true">←</span>Todos los cursos</a></li>
+            <li aria-current="page" class="visually-hidden">{course.shortName}</li>
+          </ol>
+        </nav>
+        <p class="eyebrow"><ArchMotif /><span class="num">{course.number}</span><span>{course.theme}</span></p>
+        <h1>{course.title}</h1>
+        <p class="lead">{course.opening}</p>
+        <p class="load">{course.load}</p>
+        <Offer course={course} position="hero" />
+        <a class="text-link temario-link" href="#temario">Ver temario <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="c-hero-media">
+        <Picture
+          key={course.image.key}
+          alt={alt}
+          focus={course.image.focus}
+          sizes="(min-width: 900px) 30rem, 92vw"
+          priority
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="reflection" aria-labelledby="reflexion">
+    <div class="wrap narrow">
+      <p class="kicker">Una reflexión para empezar</p>
+      <h2 id="reflexion">{course.reflection.title}</h2>
+      {course.reflection.paragraphs.map((p) => <p>{p}</p>)}
+      {course.reflection.note && <p class="reflection-note">{course.reflection.note}</p>}
+    </div>
+  </section>
+
+  <section class="goals">
+    <div class="wrap goals-grid">
+      <div>
+        <h2>Lo que vas a aprender</h2>
+        <ol class="objectives">
+          {course.objectives.map((o) => <li>{o}</li>)}
+        </ol>
+      </div>
+      <div class="audience">
+        <h2>Este curso es para ti si…</h2>
+        <ul>
+          {course.audience.map((a) => <li>{a}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="temario" class="topics" aria-labelledby="temario-titulo">
+    <div class="wrap narrow">
+      <h2 id="temario-titulo">Qué vas a estudiar</h2>
+      <p class="topics-note">{course.topicsNote}</p>
+      <div class="accordion">
+        {course.topics.map((t, i) => (
+          <details>
+            <summary>
+              <span class="t-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="t-title">{t.title}</span>
+            </summary>
+            <p>{t.body}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-titulo">
+    <div class="wrap narrow">
+      <h2 id="faq-titulo">Preguntas frecuentes</h2>
+      <div class="accordion">
+        {faqs.map((f) => (
+          <details>
+            <summary><span class="t-title">{f.q}</span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="cierre">
+    <div class="wrap narrow closing-box">
+      <ArchMotif size={28} />
+      <h2 id="cierre">{course.closing.title}</h2>
+      <p>{course.closing.text}</p>
+      <p class="closing-name">{course.title}</p>
+      <Offer course={course} position="final" />
+    </div>
+    <nav class="wrap narrow others" aria-label="Otros cursos">
+      <p>También puedes ver:</p>
+      <ul>
+        {others.map((o) => (
+          <li><a href={`/${o.slug}/`} data-internal={`/${o.slug}/`}>{o.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+
+  <div class="sticky-bar" data-sticky-bar hidden>
+    <span class="sticky-title">{course.billing.short}</span>
+    <a
+      class="btn"
+      href={course.checkoutUrl}
+      data-checkout={course.checkoutUrl}
+      data-course={course.code}
+      data-position="barra"
+    >Ver precio<span class="visually-hidden"> en Hotmart: {course.title}</span></a>
+  </div>
+</Base>
+
+<style>
+  .c-hero {
+    padding-block: 1rem 2.5rem;
+  }
+  .c-hero-grid {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 900px) {
+    .c-hero {
+      padding-block: 1.5rem 4rem;
+    }
+    .c-hero-grid {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+  }
+  .crumbs ol {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .c-hero h1 {
+    font-size: clamp(1.75rem, 1.15rem + 2.5vw, 2.9rem);
+    margin-bottom: 0.6em;
+  }
+  .lead {
+    font-size: 1.15rem;
+    max-width: 38rem;
+  }
+  .load {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--ink);
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding: 0.4rem 0;
+    margin-bottom: 1.5rem;
+  }
+  .temario-link {
+    margin-top: 0.5rem;
+  }
+  .c-hero-media :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .c-hero--arco .c-hero-media :global(img) {
+    border-radius: 999px 999px var(--radius) var(--radius) / 55% 55% var(--radius) var(--radius);
+  }
+  .c-hero--nicho .c-hero-media {
+    background: var(--sand);
+    padding: 1.25rem 1.25rem 0;
+    border-radius: var(--radius);
+    display: grid;
+    justify-items: center;
+  }
+  .c-hero--nicho .c-hero-media :global(img) {
+    width: min(100%, 22rem);
+    aspect-ratio: 4 / 4.6;
+    border-radius: 999px 999px 0 0 / 44% 44% 0 0;
+  }
+  .c-hero--marco .c-hero-media {
+    padding: 0.75rem;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+  }
+  .c-hero--marco .c-hero-media :global(img) {
+    border-radius: 0;
+  }
+  @media (min-width: 900px) {
+    .c-hero-media :global(img) {
+      aspect-ratio: 4 / 4.2;
+    }
+    .c-hero--marco .c-hero-media :global(img) {
+      aspect-ratio: 4 / 4.4;
+    }
+  }
+
+  .narrow {
+    max-width: 46rem;
+  }
+  .kicker {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-text);
+    margin-bottom: 0.5rem;
+  }
+  .reflection {
+    background: var(--paper);
+    border-block: 1px solid var(--line);
+    padding-block: 3rem;
+  }
+  .reflection p:not(.kicker) {
+    font-family: var(--serif);
+    font-size: 1.18rem;
+    line-height: 1.7;
+  }
+  .reflection .reflection-note {
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    color: var(--muted);
+    border-left: 3px solid var(--gold);
+    padding-left: 1rem;
+    margin: 1.5rem 0 0;
+  }
+
+  .goals {
+    padding-block: 3rem 1rem;
+  }
+  .goals-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 900px) {
+    .goals-grid {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+    }
+  }
+  .objectives {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: obj;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .objectives li {
+    counter-increment: obj;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.5rem;
+  }
+  .objectives li::before {
+    content: counter(obj, decimal-leading-zero);
+    font-family: var(--serif);
+    font-weight: 600;
+    color: var(--wine);
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+  .audience {
+    background: var(--sand);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    align-self: start;
+  }
+  .audience h2 {
+    font-size: 1.35rem;
+  }
+  .audience ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .audience li::marker {
+    color: var(--gold);
+  }
+
+  .topics,
+  .faq {
+    padding-block: 2.5rem 1rem;
+  }
+  .topics-note {
+    color: var(--muted);
+    font-size: 1.0625rem;
+  }
+  .accordion {
+    border-top: 1px solid var(--line);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    min-height: 44px;
+    padding: 1rem 2.25rem 1rem 0;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 1.12rem;
+    line-height: 1.4;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    position: absolute;
+    right: 0.25rem;
+    top: 0.85rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--wine);
+    font-weight: 400;
+  }
+  details[open] > summary::after {
+    content: '−';
+  }
+  summary:hover .t-title {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+  }
+  .t-num {
+    font-family: var(--serif);
+    color: var(--gold-text);
+    flex: none;
+  }
+  .t-title {
+    font-family: var(--serif);
+  }
+  details > p {
+    margin: 0 0 1.25rem;
+    padding-left: 0;
+  }
+  .topics details > p {
+    padding-left: 2.6rem;
+  }
+
+  .closing {
+    padding-block: 3rem 0;
+  }
+  .closing-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--wine);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+  }
+  .closing-box :global(.arch-motif) {
+    margin-bottom: 0.5rem;
+  }
+  .closing-name {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+  }
+  .others {
+    margin-top: 2rem;
+    font-size: 1.0625rem;
+    color: var(--muted);
+  }
+  .others p {
+    margin: 0 0 0.25rem;
+  }
+  .others ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .others a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+  }
+</style>

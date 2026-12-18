@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024">
+  <!-- Composição autoral provisória: quatro estudos de retrato sobre uma única prancha, luz de janela pela esquerda. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9A877"/>
+      <stop offset="0.5" stop-color="#7C6650"/>
+      <stop offset="1" stop-color="#2C3547"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0" stop-color="#B78A58"/>
+      <stop offset="1" stop-color="#5B4030"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFD9A0" stop-opacity="0.45"/>
+      <stop offset="0.6" stop-color="#FFD9A0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.45" stop-color="#1E2A3C" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1E2A3C" stop-opacity="0.45"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="11"/>
+      <feColorMatrix values="0 0 0 0 0.2  0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 0.2 0"/>
+    </filter>
+    <!-- busto genérico, desenhado em 360x360 -->
+    <g id="shoulders"><path d="M40 360 Q60 262 180 250 Q300 262 320 360 Z"/></g>
+  </defs>
+
+  <rect width="1536" height="1024" fill="url(#bg)"/>
+  <!-- sombra azulada da prancha -->
+  <rect x="420" y="128" width="760" height="800" rx="6" fill="#16202E" opacity="0.4"/>
+  <rect x="388" y="104" width="760" height="800" rx="6" fill="url(#board)"/>
+
+  <!-- 1: homem mais velho, fundo ocre -->
+  <g transform="translate(418 134)">
+    <rect width="340" height="360" fill="#C89A55"/>
+    <path d="M30 360 Q50 262 170 248 Q290 262 310 360 Z" fill="#4B3B33"/>
+    <rect x="150" y="196" width="40" height="60" fill="#C88E6A"/>
+    <ellipse cx="170" cy="160" rx="62" ry="78" fill="#D9A27E"/>
+    <path d="M110 120 Q170 64 230 120 Q226 92 170 82 Q116 92 110 120 Z" fill="#D8D2C8"/>
+    <path d="M122 190 Q170 262 218 190 Q206 236 170 240 Q134 236 122 190 Z" fill="#CFC8BC"/>
+    <path d="M150 168 q20 8 40 0" stroke="#8A5A45" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 2: mulher jovem, fundo azul-acinzentado -->
+  <g transform="translate(778 134)">
+    <rect width="340" height="360" fill="#6E7F92"/>
+    <path d="M30 360 Q50 266 170 252 Q290 266 310 360 Z" fill="#7A2E33"/>
+    <rect x="152" y="200" width="36" height="58" fill="#A8745A"/>
+    <ellipse cx="170" cy="162" rx="56" ry="74" fill="#B98263"/>
+    <path d="M108 170 Q100 80 170 78 Q244 80 234 170 Q226 116 170 110 Q120 114 108 170 Z" fill="#2A1E1A"/>
+    <circle cx="170" cy="80" r="30" fill="#2A1E1A"/>
+    <path d="M154 196 q16 6 32 0" stroke="#7E4B3B" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 3: homem de meia-idade, fundo oliva -->
+  <g transform="translate(418 514)">
+    <rect width="340" height="360" fill="#7F7D55"/>
+    <path d="M26 360 Q48 258 170 246 Q292 258 314 360 Z" fill="#2F3B4E"/>
+    <path d="M136 252 L170 300 L204 252 Z" fill="#E8E1D2"/>
+    <rect x="148" y="196" width="44" height="60" fill="#B47C5B"/>
+    <ellipse cx="170" cy="158" rx="66" ry="76" fill="#C38A66"/>
+    <path d="M104 150 Q100 96 140 86 Q120 112 118 150 Z M236 150 Q240 96 200 86 Q220 112 222 150 Z" fill="#5A4436"/>
+    <path d="M148 196 q22 4 44 0" stroke="#7E4B3B" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 4: mulher de cabelo crespo, fundo terra rosada -->
+  <g transform="translate(778 514)">
+    <rect width="340" height="360" fill="#A86B5A"/>
+    <path d="M30 360 Q52 262 170 250 Q288 262 310 360 Z" fill="#E2D6BF"/>
+    <rect x="152" y="200" width="36" height="56" fill="#7A4E3A"/>
+    <circle cx="170" cy="140" r="96" fill="#2B201C"/>
+    <circle cx="96" cy="170" r="40" fill="#2B201C"/><circle cx="244" cy="170" r="40" fill="#2B201C"/>
+    <ellipse cx="170" cy="166" rx="56" ry="72" fill="#8A5A42"/>
+    <path d="M154 200 q16 6 32 0" stroke="#5A3628" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- separadores pintados -->
+  <rect x="758" y="134" width="20" height="740" fill="#9A7149"/>
+  <rect x="418" y="494" width="700" height="20" fill="#9A7149"/>
+
+  <rect width="1536" height="1024" fill="url(#light)"/>
+  <rect width="1536" height="1024" fill="url(#shade)"/>
+  <rect width="1536" height="1024" filter="url(#grain)"/>
+</svg>

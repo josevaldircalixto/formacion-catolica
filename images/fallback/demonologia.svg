@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024">
+  <!-- Composição autoral provisória: capela de pedra serena, crucifixo em destaque, livro de teologia e vela acesa ao fundo. -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9B08A"/>
+      <stop offset="0.5" stop-color="#8E8270"/>
+      <stop offset="1" stop-color="#3D4859"/>
+    </linearGradient>
+    <pattern id="stones" width="160" height="80" patternUnits="userSpaceOnUse">
+      <rect width="160" height="80" fill="none"/>
+      <path d="M0 0 H160 M0 40 H160 M0 0 V40 M80 0 V40 M40 40 V80 M120 40 V80" stroke="#2E3644" stroke-opacity="0.22" stroke-width="3"/>
+    </pattern>
+    <linearGradient id="apse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6E6658"/>
+      <stop offset="1" stop-color="#2B3445"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B5824F"/>
+      <stop offset="1" stop-color="#4C3222"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8F7B60"/>
+      <stop offset="1" stop-color="#2A3242"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFD493" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#FFD493" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="flame" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE6A8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FFB85C" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="5"/>
+      <feColorMatrix values="0 0 0 0 0.16  0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0.2 0"/>
+    </filter>
+  </defs>
+
+  <rect width="1536" height="1024" fill="url(#wall)"/>
+  <rect width="1536" height="820" fill="url(#stones)"/>
+  <!-- ábside em arco românico -->
+  <path d="M528 820 V400 A240 240 0 0 1 1008 400 V820 Z" fill="#A79579"/>
+  <path d="M560 820 V410 A208 208 0 0 1 976 410 V820 Z" fill="url(#apse)"/>
+  <!-- crucifixo -->
+  <rect x="756" y="250" width="24" height="440" fill="url(#wood)"/>
+  <rect x="660" y="338" width="216" height="22" fill="url(#wood)"/>
+  <circle cx="768" cy="328" r="14" fill="#E9D6B2"/>
+  <path d="M768 344 L768 470 M690 352 L768 372 L846 352 M768 470 L758 560 M768 470 L778 560" stroke="#E9D6B2" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M792 260 V690" stroke="#1C2533" stroke-opacity="0.35" stroke-width="10"/>
+  <!-- vela acesa ao fundo, à direita -->
+  <circle cx="1170" cy="560" r="120" fill="url(#flame)"/>
+  <rect x="1156" y="580" width="28" height="150" rx="4" fill="#EFE5D2"/>
+  <rect x="1140" y="726" width="60" height="14" rx="3" fill="#8A6B3E"/>
+  <path d="M1170 540 Q1186 566 1170 580 Q1154 566 1170 540 Z" fill="#FFE4A0"/>
+  <!-- piso -->
+  <polygon points="0,820 1536,820 1536,1024 0,1024" fill="url(#floor)"/>
+  <!-- atril com livro de teologia, primeiro plano à esquerda -->
+  <polygon points="380,1024 420,800 470,800 520,1024" fill="#4A3224"/>
+  <polygon points="300,800 600,760 610,792 310,836" fill="url(#wood)"/>
+  <polygon points="330,786 580,752 586,770 336,806" fill="#2D3E5A"/>
+  <polygon points="336,780 574,748 576,756 338,790" fill="#E6DCC7"/>
+  <polygon points="600,780 840,800 760,850 600,820" fill="#1C2533" opacity="0.35"/>
+  <rect width="1536" height="1024" fill="url(#side)"/>
+  <rect width="1536" height="1024" filter="url(#grain)"/>
+</svg>

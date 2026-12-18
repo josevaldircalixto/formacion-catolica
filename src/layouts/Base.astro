@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import { SITE, ANALYTICS } from '../config/site';
+import { courses, type Course } from '../data/courses';
+import { absolute, indexable } from '../lib/seo';
+import ArchMotif from '../components/ArchMotif.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Caminho canônico, sempre com barra final (ex.: /temperamentos/). */
+  path: string;
+  ogImage: string;
+  ogImageAlt: string;
+  jsonLd?: object[];
+  course?: Course;
+  noindex?: boolean;
+}
+
+const { title, description, path, ogImage, ogImageAlt, jsonLd = [], course, noindex = false } = Astro.props;
+const canonical = absolute(path);
+const ogAbs = absolute(ogImage);
+const robots = indexable && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
+const year = new Date().getFullYear();
+const isHome = path === '/';
+---
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="author" content={SITE.author} />
+    <meta name="theme-color" content="#F8F5EF" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/lora-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/sourcesans3-var.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content={course ? 'article' : 'website'} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:site_name" content={SITE.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogAbs && <meta property="og:image" content={ogAbs} />}
+    {ogAbs && <meta property="og:image:width" content="1200" />}
+    {ogAbs && <meta property="og:image:height" content="630" />}
+    {ogAbs && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogAbs && <meta name="twitter:image" content={ogAbs} />}
+    {ogAbs && <meta name="twitter:image:alt" content={ogImageAlt} />}
+
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+
+    {ANALYTICS.enabled && ANALYTICS.gtmId && (
+      <script is:inline define:vars={{ id: ANALYTICS.gtmId }}>
+        window.__analyticsEnabled = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+        document.head.appendChild(s);
+      </script>
+    )}
+  </head>
+  <body data-course={course?.code}>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" data-internal="/">
+          <ArchMotif size={20} class="" />
+          <span class="brand-long">{SITE.brand}</span>
+          <span class="brand-short">{SITE.brandShort}</span>
+        </a>
+        <nav aria-label="Principal">
+          <a class="nav-link" href={isHome ? '#cursos' : '/#cursos'} data-internal={isHome ? undefined : '/#cursos'}>Cursos</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav aria-label="Cursos">
+          <ul>
+            {courses.map((c) => (
+              <li><a href={`/${c.slug}/`} data-internal={`/${c.slug}/`}>{c.shortName}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <p>© {year} {SITE.brand}. Las inscripciones y los pagos se gestionan en Hotmart.</p>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/client';
+    </script>
+  </body>
+</html>

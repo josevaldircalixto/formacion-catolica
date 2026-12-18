@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { courses } from '../data/courses';
+import { image } from '../lib/seo';
+const portada = image('portada');
+---
+<Base
+  title="Página no encontrada | Formación Católica"
+  description="La página que buscas no existe o cambió de dirección. Vuelve al catálogo de cursos."
+  path="/404/"
+  ogImage={portada.og}
+  ogImageAlt="Sala de lectura con una ventana en arco y un libro abierto."
+  noindex
+>
+  <section class="wrap nf">
+    <p class="eyebrow">Error 404</p>
+    <h1>No encontramos esta página</h1>
+    <p>Quizá el enlace cambió o se escribió con un error. Desde el catálogo puedes llegar a cualquiera de los cursos.</p>
+    <p><a class="btn" href="/#cursos" data-internal="/#cursos">Volver a los cursos</a></p>
+    <ul>
+      {courses.map((c) => <li><a href={`/${c.slug}/`} data-internal={`/${c.slug}/`}>{c.title}</a></li>)}
+    </ul>
+  </section>
+</Base>
+<style>
+  .nf { padding-block: 3rem 1rem; max-width: 44rem; }
+  .nf ul { padding-left: 1.1rem; }
+  .nf li a { display: inline-flex; min-height: 44px; align-items: center; }
+</style>

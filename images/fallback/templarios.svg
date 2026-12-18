@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024">
+  <!-- Composição autoral provisória: cavaleiro da Ordem do Templo em pátio de pedra do século XIII (cota de malha, manto branco, cruz vermelha discreta). -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D8C29C"/>
+      <stop offset="0.5" stop-color="#A3927A"/>
+      <stop offset="1" stop-color="#4A5468"/>
+    </linearGradient>
+    <linearGradient id="opening" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E3BC"/>
+      <stop offset="1" stop-color="#E2C08C"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B49B76"/>
+      <stop offset="1" stop-color="#3E4757"/>
+    </linearGradient>
+    <linearGradient id="mantle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FBF6EA"/>
+      <stop offset="0.6" stop-color="#DCD5C6"/>
+      <stop offset="1" stop-color="#9DA3AE"/>
+    </linearGradient>
+    <linearGradient id="mail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A8ADB3"/>
+      <stop offset="1" stop-color="#555E6B"/>
+    </linearGradient>
+    <pattern id="rings" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="3" fill="none" stroke="#3E4652" stroke-opacity="0.45" stroke-width="1.4"/>
+    </pattern>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFD493" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#FFD493" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="9"/>
+      <feColorMatrix values="0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0 0.12  0 0 0 0.18 0"/>
+    </filter>
+  </defs>
+
+  <rect width="1536" height="1024" fill="url(#wall)"/>
+  <!-- arcada românica ao fundo -->
+  <g>
+    <path d="M40 700 V330 A110 110 0 0 1 260 330 V700 Z" fill="url(#opening)"/>
+    <path d="M330 700 V330 A110 110 0 0 1 550 330 V700 Z" fill="url(#opening)"/>
+    <path d="M986 700 V330 A110 110 0 0 1 1206 330 V700 Z" fill="url(#opening)" opacity="0.8"/>
+    <path d="M1276 700 V330 A110 110 0 0 1 1496 330 V700 Z" fill="url(#opening)" opacity="0.6"/>
+    <path d="M620 700 V330 A148 148 0 0 1 916 330 V700 Z" fill="#8F7E66"/>
+  </g>
+  <rect x="0" y="690" width="1536" height="20" fill="#7F6F58"/>
+  <!-- pátio -->
+  <polygon points="0,710 1536,710 1536,1024 0,1024" fill="url(#ground)"/>
+  <g stroke="#2E3644" stroke-opacity="0.2" stroke-width="3">
+    <path d="M0 780 H1536 M0 870 H1536 M0 960 H1536"/>
+    <path d="M300 710 L180 1024 M620 710 L560 1024 M916 710 L976 1024 M1236 710 L1356 1024"/>
+  </g>
+  <!-- sombra azulada do cavaleiro -->
+  <polygon points="700,930 860,930 1220,980 980,1000" fill="#1C2533" opacity="0.4"/>
+  <!-- cavaleiro -->
+  <rect x="716" y="860" width="44" height="76" fill="#4A4F58"/>
+  <rect x="780" y="860" width="44" height="76" fill="#3E434C"/>
+  <path d="M660 470 Q770 430 880 470 L910 900 Q770 930 630 900 Z" fill="url(#mantle)"/>
+  <path d="M700 520 L680 890 M770 500 L770 912 M840 520 L862 890" stroke="#B8B6AE" stroke-width="5" fill="none" opacity="0.7"/>
+  <!-- cruz vermelha discreta no peito -->
+  <path d="M718 540 h20 v-18 h14 v18 h20 v14 h-20 v22 h-14 v-22 h-20 Z" fill="#9B2B2E"/>
+  <!-- braços em malha -->
+  <path d="M660 474 Q630 560 650 680 L690 680 Q684 580 700 500 Z" fill="url(#mail)"/>
+  <path d="M880 474 Q910 560 890 680 L850 680 Q856 580 840 500 Z" fill="url(#mail)"/>
+  <path d="M660 474 Q630 560 650 680 L690 680 Q684 580 700 500 Z M880 474 Q910 560 890 680 L850 680 Q856 580 840 500 Z" fill="url(#rings)"/>
+  <!-- espada embainhada, mãos sobre o punho -->
+  <rect x="762" y="640" width="16" height="250" rx="4" fill="#3B2A20"/>
+  <rect x="730" y="628" width="80" height="12" rx="3" fill="#8C7A55"/>
+  <rect x="764" y="586" width="12" height="44" fill="#5A4632"/>
+  <circle cx="770" cy="580" r="10" fill="#8C7A55"/>
+  <ellipse cx="770" cy="660" rx="44" ry="22" fill="url(#mail)"/>
+  <!-- cinto -->
+  <path d="M650 700 Q770 724 890 700" stroke="#4A3324" stroke-width="12" fill="none"/>
+  <!-- cabeça com cota de malha (coifa) -->
+  <path d="M700 470 Q700 330 770 320 Q840 330 840 470 Q770 490 700 470 Z" fill="url(#mail)"/>
+  <path d="M700 470 Q700 330 770 320 Q840 330 840 470 Q770 490 700 470 Z" fill="url(#rings)"/>
+  <ellipse cx="770" cy="398" rx="38" ry="48" fill="#C89371"/>
+  <path d="M736 420 Q770 470 804 420 Q800 450 770 452 Q740 450 736 420 Z" fill="#6B5040"/>
+  <rect width="1536" height="1024" fill="url(#side)"/>
+  <rect width="1536" height="1024" filter="url(#grain)"/>
+</svg>

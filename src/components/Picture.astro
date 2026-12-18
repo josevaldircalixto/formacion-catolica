@@ -1,0 +1,27 @@
+---
+import { image } from '../lib/seo';
+import type { ImageKey } from '../data/courses';
+interface Props {
+  key: ImageKey;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+  class?: string;
+  focus?: string;
+}
+const { key, alt, sizes, priority = false, class: cls, focus = '50% 50%' } = Astro.props;
+const img = image(key);
+---
+<img
+  class={cls}
+  src={img.src}
+  srcset={img.srcset}
+  sizes={sizes}
+  width={img.width}
+  height={img.height}
+  alt={alt}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  decoding={priority ? 'sync' : 'async'}
+  style={`object-position:${focus}`}
+/>

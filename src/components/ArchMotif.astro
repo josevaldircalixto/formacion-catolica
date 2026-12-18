@@ -1,0 +1,9 @@
+---
+interface Props { size?: number; class?: string }
+const { size = 22, class: cls = 'arch-motif' } = Astro.props;
+---
+<svg class={cls} width={size} height={Math.round(size * 1.15)} viewBox="0 0 20 23" aria-hidden="true" focusable="false">
+  <path d="M2 22V10a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M6 22v-11a4 4 0 0 1 8 0v11" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/>
+  <path d="M1 22h18" stroke="currentColor" stroke-width="1.6"/>
+</svg>

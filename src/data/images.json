@@ -1,0 +1,45 @@
+{
+  "portada": {
+    "source": "api",
+    "version": "mxt3hiv7",
+    "width": 449,
+    "height": 495,
+    "widths": [
+      449
+    ],
+    "og": "/img/og/portada.jpg"
+  },
+  "temperamentos": {
+    "source": "api",
+    "version": "mxt3hiwt",
+    "width": 680,
+    "height": 420,
+    "widths": [
+      480,
+      680
+    ],
+    "og": "/img/og/temperamentos.jpg"
+  },
+  "demonologia": {
+    "source": "api",
+    "version": "mxt3hivp",
+    "width": 490,
+    "height": 508,
+    "widths": [
+      480,
+      490
+    ],
+    "og": "/img/og/demonologia.jpg"
+  },
+  "templarios": {
+    "source": "api",
+    "version": "mxt3hiw9",
+    "width": 680,
+    "height": 420,
+    "widths": [
+      480,
+      680
+    ],
+    "og": "/img/og/templarios.jpg"
+  }
+}

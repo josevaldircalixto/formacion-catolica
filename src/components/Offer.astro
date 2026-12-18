@@ -1,0 +1,16 @@
+---
+import type { Course } from '../data/courses';
+interface Props { course: Course; position: 'hero' | 'final'; label?: string }
+const { course, position, label = 'Ver precio en Hotmart' } = Astro.props;
+---
+<div class="offer" data-offer={position}>
+  <p class="offer-plan">{course.billing.label}</p>
+  <a
+    class="btn"
+    href={course.checkoutUrl}
+    data-checkout={course.checkoutUrl}
+    data-course={course.code}
+    data-position={position}
+  >{label}<span class="visually-hidden">: {course.title}</span></a>
+  <p class="offer-note">{course.billing.note}</p>
+</div>
