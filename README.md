@@ -71,37 +71,26 @@ Como funciona:
 - **A venda aprovada por vídeo é conferida na Hotmart**, filtrando por `sck`/UTM. O site não registra compras.
 - Analytics opcional (GTM/GA4) está **desligado** em `src/config/site.ts`. Ligado, envia `course_view`, `select_course` e `checkout_click` (com curso e posição: `hero`, `barra`, `final`, `catalogo_N`). Sem dados pessoais e sem evento `purchase`.
 
-## Publicação no Cloudflare Pages (plano grátis)
+## Publicação na Cloudflare (plano grátis)
 
-O site é 100% estático: no plano grátis, as requisições a arquivos estáticos não têm limite nem custo.
+O site é 100% estático: no plano grátis, as requisições a arquivos estáticos não têm limite nem custo. O arquivo `wrangler.jsonc` diz à Cloudflare para publicar a pasta `dist/`, com barra final nas rotas e página 404 própria. Não é preciso adaptador nem código de servidor.
 
-**Opção A — pelo Git (recomendado, publica a cada push)**
-1. Suba o projeto para um repositório no GitHub ou GitLab. O `.gitignore` já exclui `.env`, `dist/` e `node_modules/`.
-2. No painel da Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** e escolha o repositório.
-3. Configuração de build:
-   - Framework preset: **Astro**
+**Pelo GitHub (publica a cada push)**
+1. Suba o conteúdo do projeto para a raiz do repositório.
+2. Na Cloudflare: **Workers & Pages → Create → Import a repository** e escolha o repositório.
+3. Configuração:
    - Build command: `npm run build`
-   - Build output directory: `dist`
-4. Em **Environment variables**, só no ambiente **Production**:
-   - `SITE_URL` = `https://seu-dominio` (ou `https://NOME-DO-PROJETO.pages.dev`, enquanto não houver domínio próprio)
-   - `NODE_VERSION` = `22` (o arquivo `.node-version` já pede isso)
+   - Deploy command: `npx wrangler deploy`
+   - Root directory: `/`
+4. Em **Settings → Build → Variables and secrets**, crie `SITE_URL` com o endereço final, por exemplo `https://formacion-catolica.SEU-SUBDOMINIO.workers.dev` ou o domínio próprio. Essa variável é lida no **build**, não em tempo de execução.
+5. Domínio próprio: **Settings → Domains & Routes → Add → Custom domain**. Depois atualize `SITE_URL` e refaça o deploy.
 
-   Não defina `SITE_URL` em **Preview**: assim os links de prévia de cada branch saem com `noindex`.
-5. **Save and Deploy**.
-6. Domínio próprio: no projeto, **Custom domains → Set up a custom domain**. Depois atualize `SITE_URL` e refaça o deploy.
-
-**Opção B — envio direto do seu computador, sem Git**
+**Do seu computador, sem GitHub**
 ```bash
 SITE_URL=https://seu-dominio npm run deploy:cloudflare
 ```
-O comando faz o build e envia a pasta `dist/` com o Wrangler (`npx wrangler`). Na primeira vez, ele pede login na Cloudflare pelo navegador.
 
-O que já está pronto para a Cloudflare:
-- `public/_headers` com cache longo para fontes e arquivos do build, além de cabeçalhos de segurança.
-- `404.html`, servido automaticamente nas rotas inexistentes.
-- As rotas sem barra no final (`/temperamentos`) redirecionam para a versão com barra.
-
-Não coloque a chave da OpenAI na Cloudflare: as imagens são preparadas localmente.
+O `public/_headers` aplica cache longo às fontes e aos arquivos do build, além dos cabeçalhos de segurança.
 
 ### Indexação
 

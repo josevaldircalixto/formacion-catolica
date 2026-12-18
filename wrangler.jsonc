@@ -1,0 +1,13 @@
+// Configuração do Cloudflare (Workers com arquivos estáticos).
+// O site é 100% estático: não há código de servidor, só a pasta dist/.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "formacion-catolica",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    // Rotas com barra final (/temperamentos/) e página 404 própria.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -14,7 +14,7 @@
     "test": "npm run build && node tests/run-tests.mjs",
     "predev": "node scripts/derive-images.mjs",
     "prebuild": "node scripts/derive-images.mjs",
-    "deploy:cloudflare": "npm run build && npx wrangler pages deploy dist --project-name=formacion-catolica"
+    "deploy:cloudflare": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "astro": "^7.5.2",
@@ -26,7 +26,8 @@
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.12",
     "playwright": "^1.66.1",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.176.0"
   },
   "engines": {
     "node": ">=22.12"
